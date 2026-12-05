@@ -706,6 +706,18 @@ textarea:focus {
   font-weight: 700;
 }
 
+.success-message {
+  background: #e3f1d9;
+  color: #1f4410;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.success-message h2 {
+  margin-bottom: 0.4rem;
+}
+
 .photo-credits {
   margin-top: 3.5rem;
   font-size: 0.9rem;
