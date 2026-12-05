@@ -123,6 +123,39 @@ methodRadios.forEach((radio) => {
 productSelect.addEventListener("change", updateSummary);
 quantityInput.addEventListener("input", updateSummary);
 
+// ---------- Submit ----------
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const fields = Object.keys(rules).map((name) => form.elements[name]);
+  const results = fields.map((field) => validateField(field));
+  const firstInvalid = fields[results.indexOf(false)];
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return;
+  }
+
+  const { total } = updateSummary();
+  const jarName = productSelect.selectedOptions[0].textContent.replace(/\s*\(.*\)/, "");
+  const firstName = form.elements.name.value.trim().split(" ")[0];
+  const method = getMethod() === "delivery" ? "delivered to you" : "ready for pickup in Madina";
+
+  successMessage.innerHTML = "";
+  const heading = document.createElement("h2");
+  heading.textContent = `Thank you, ${firstName}!`;
+  const text = document.createElement("p");
+  text.textContent = `We got your order for ${quantityInput.value} × ${jarName} (total ${formatCedis(total)}). ` +
+    `We will call ${form.elements.phone.value.trim()} to confirm, and it will be ${method}.`;
+  successMessage.append(heading, text);
+  successMessage.hidden = false;
+  successMessage.focus();
+
+  form.reset();
+  updateAddressField();
+  updateSummary();
+});
+
 // Set everything up on page load
 updateAddressField();
 updateSummary();
