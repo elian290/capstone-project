@@ -25,6 +25,8 @@ function updateProducts() {
     if (visible) shown++;
   });
 
+  resultCount.textContent = `Showing ${shown} ${shown === 1 ? "jar" : "jars"}`;
+  emptyState.hidden = shown !== 0;
 }
 
 filterButtons.forEach((button) => {

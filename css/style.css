@@ -68,6 +68,10 @@ a {
   color: var(--brand);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .container {
   width: min(1120px, 100% - 2.5rem);
   margin-inline: auto;
