@@ -11,6 +11,13 @@ const successMessage = document.getElementById("success-message");
 
 const DELIVERY_FEE = 20;
 
+// ---------- Pre-select a jar from the link ----------
+const params = new URLSearchParams(window.location.search);
+const requested = params.get("product");
+if (requested && productSelect.querySelector(`option[value="${CSS.escape(requested)}"]`)) {
+  productSelect.value = requested;
+}
+
 // ---------- Live order summary ----------
 function getMethod() {
   return form.querySelector('input[name="method"]:checked').value;
