@@ -573,6 +573,26 @@ textarea:focus {
   outline-offset: 0;
 }
 
+.photo-credits {
+  margin-top: 3.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.photo-credits h2 {
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.photo-credits ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.photo-credits li {
+  margin-bottom: 0.3rem;
+}
+
 /* ---------- Pairing section ---------- */
 .pairing {
   background: var(--surface-alt);
