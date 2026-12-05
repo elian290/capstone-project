@@ -38,6 +38,19 @@
     </section>
 
     <section class="container shop-section" aria-label="Products">
+      <div class="filter-bar">
+        <div class="filter-buttons" role="group" aria-label="Filter by heat level">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="mild" aria-pressed="false">Mild</button>
+          <button type="button" class="filter-btn" data-filter="medium" aria-pressed="false">Medium</button>
+          <button type="button" class="filter-btn" data-filter="hot" aria-pressed="false">Hot</button>
+        </div>
+        <div class="search-field">
+          <label for="product-search">Search jars</label>
+          <input type="search" id="product-search" placeholder="e.g. shrimp" autocomplete="off">
+        </div>
+      </div>
+
       <div class="product-grid" id="product-grid">
         <article class="product-card" data-heat="medium">
           <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ghanaian_shito.jpg?width=600"
