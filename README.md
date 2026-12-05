@@ -3,6 +3,8 @@
 A small website for a local shito (Ghanaian black pepper sauce) shop in Madina, Accra.
 Built as a capstone project with plain HTML, CSS and JavaScript.
 
+**Live site:** https://elian290.github.io/capstone-project/
+
 ## Pages
 
 - `index.html`: home page with featured jars and serving ideas
