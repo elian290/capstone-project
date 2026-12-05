@@ -89,6 +89,44 @@ a {
   outline-offset: 2px;
 }
 
+/* ---------- Buttons and links ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--brand-dark);
+}
+
+.btn-ghost {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: transparent;
+}
+
+.text-link {
+  font-weight: 600;
+  text-decoration: none;
+}
+
 /* ---------- Header and navigation ---------- */
 .site-header {
   position: sticky;
