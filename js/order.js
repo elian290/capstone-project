@@ -80,6 +80,29 @@ const rules = {
   },
 };
 
+function validateField(field) {
+  const rule = rules[field.name];
+  if (!rule) return true;
+
+  const message = rule(field.value);
+  const group = field.closest(".form-group");
+  const errorEl = document.getElementById(`${field.id}-error`);
+
+  errorEl.textContent = message;
+  group.classList.toggle("invalid", message !== "");
+  field.setAttribute("aria-invalid", String(message !== ""));
+  return message === "";
+}
+
+// Check a field when the visitor leaves it, then re-check as they fix it
+Object.keys(rules).forEach((name) => {
+  const field = form.elements[name];
+  field.addEventListener("blur", () => validateField(field));
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") validateField(field);
+  });
+});
+
 productSelect.addEventListener("change", updateSummary);
 quantityInput.addEventListener("input", updateSummary);
 
