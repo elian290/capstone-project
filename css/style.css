@@ -1,0 +1,22 @@
+/* ==========================================================
+   Akos Shito House: main stylesheet
+   Mobile-first. Layout uses Flexbox and CSS Grid.
+   ========================================================== */
+
+/* ---------- Colour themes ---------- */
+:root {
+  --bg: #fbf6ef;
+  --surface: #ffffff;
+  --surface-alt: #f3e8da;
+  --text: #2a1a14;
+  --muted: #6e5a4f;
+  --brand: #8c1c13;
+  --brand-dark: #5e120c;
+  --accent: #e0a526;
+  --border: #e6d6c3;
+  --shadow: 0 6px 24px rgba(60, 25, 10, 0.08);
+  --radius: 14px;
+  --font-head: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
