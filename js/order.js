@@ -103,8 +103,26 @@ Object.keys(rules).forEach((name) => {
   });
 });
 
+// ---------- Delivery address only matters for delivery ----------
+function updateAddressField() {
+  const needsAddress = getMethod() === "delivery";
+  addressInput.required = needsAddress;
+  document.querySelector('label[for="address"]').innerHTML = needsAddress
+    ? 'Delivery address <span class="required" aria-hidden="true">*</span>'
+    : 'Delivery address <span class="optional">(only for delivery)</span>';
+  if (!needsAddress) validateField(addressInput);
+}
+
+methodRadios.forEach((radio) => {
+  radio.addEventListener("change", () => {
+    updateAddressField();
+    updateSummary();
+  });
+});
+
 productSelect.addEventListener("change", updateSummary);
 quantityInput.addEventListener("input", updateSummary);
 
 // Set everything up on page load
+updateAddressField();
 updateSummary();
