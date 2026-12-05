@@ -677,6 +677,35 @@ textarea:focus {
   accent-color: var(--brand);
 }
 
+.order-summary {
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  align-self: start;
+}
+
+.order-summary dl {
+  margin: 0 0 1rem;
+}
+
+.order-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.order-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.order-summary .summary-total {
+  border-bottom: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .photo-credits {
   margin-top: 3.5rem;
   font-size: 0.9rem;
@@ -845,4 +874,13 @@ address {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .order-layout {
+    grid-template-columns: 1fr 320px;
+    gap: 2.5rem;
+  }
+
+  .order-summary {
+    position: sticky;
+    top: 6rem;
+  }
 }
