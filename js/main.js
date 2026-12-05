@@ -20,5 +20,18 @@ if (navToggle && navLinks) {
     const isOpen = navToggle.getAttribute("aria-expanded") === "true";
     setMenu(!isOpen);
   });
+
+  // Close the menu with the Escape key
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
+
+  // Close the menu if the screen gets wide enough for the full nav
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+    if (event.matches) setMenu(false);
+  });
 }
 
