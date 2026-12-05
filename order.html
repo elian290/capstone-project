@@ -39,6 +39,29 @@
 
     <div class="container order-layout">
       <form class="order-form" id="order-form" novalidate>
+        <fieldset>
+          <legend>Your details</legend>
+
+          <div class="form-group">
+            <label for="name">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone number <span class="required" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="024 123 4567" required aria-describedby="phone-hint phone-error">
+            <p class="hint" id="phone-hint">A Ghana number, so we can call to confirm.</p>
+            <p class="error" id="phone-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email <span class="optional">(optional)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <p class="error" id="email-error"></p>
+          </div>
+        </fieldset>
+
       </form>
     </div>
   </main>
