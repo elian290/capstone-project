@@ -41,6 +41,45 @@ function updateSummary() {
   return { items, delivery, total: items + delivery };
 }
 
+// ---------- Validation rules ----------
+// Each rule returns an error message, or an empty string if the value is fine.
+const rules = {
+  name(value) {
+    if (value.trim() === "") return "Please enter your name.";
+    if (value.trim().length < 2) return "Your name looks too short.";
+    return "";
+  },
+  phone(value) {
+    const digits = value.replace(/[\s-]/g, "");
+    if (digits === "") return "Please enter a phone number.";
+    if (!/^(0\d{9}|\+?233\d{9})$/.test(digits)) {
+      return "Enter a Ghana number like 024 123 4567 or +233 24 123 4567.";
+    }
+    return "";
+  },
+  email(value) {
+    if (value.trim() === "") return ""; // optional
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+      return "That email address doesn't look right.";
+    }
+    return "";
+  },
+  product(value) {
+    return value === "" ? "Please choose a jar." : "";
+  },
+  quantity(value) {
+    const number = Number(value);
+    if (!Number.isInteger(number) || number < 1) return "Order at least 1 jar.";
+    if (number > 20) return "For more than 20 jars, please call us.";
+    return "";
+  },
+  address(value) {
+    if (getMethod() !== "delivery") return "";
+    if (value.trim().length < 10) return "Please give a full address so the rider can find you.";
+    return "";
+  },
+};
+
 productSelect.addEventListener("change", updateSummary);
 quantityInput.addEventListener("input", updateSummary);
 
