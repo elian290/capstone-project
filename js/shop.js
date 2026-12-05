@@ -40,3 +40,5 @@ filterButtons.forEach((button) => {
     updateProducts();
   });
 });
+
+searchInput.addEventListener("input", updateProducts);
