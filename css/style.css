@@ -327,16 +327,13 @@ a {
 .feature-card {
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
   border-radius: var(--radius);
   padding: 1.5rem;
 }
 
-.feature-icon {
-  font-size: 1.8rem;
-}
-
 .feature-card h3 {
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 .feature-card p {
