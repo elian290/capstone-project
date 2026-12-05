@@ -20,6 +20,19 @@
   --font-body: "Inter", system-ui, sans-serif;
 }
 
+[data-theme="dark"] {
+  --bg: #17110e;
+  --surface: #221915;
+  --surface-alt: #2b201b;
+  --text: #f5ebe0;
+  --muted: #bfa999;
+  --brand: #e4573f;
+  --brand-dark: #c0412b;
+  --accent: #f0b93a;
+  --border: #3b2c25;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
 /* ---------- Reset and base ---------- */
 *,
 *::before,

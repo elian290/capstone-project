@@ -35,3 +35,47 @@ if (navToggle && navLinks) {
   });
 }
 
+// ---------- 2. Saved dark mode ----------
+const THEME_KEY = "akos-theme";
+const themeButton = document.querySelector(".theme-toggle");
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null; // storage can be blocked, so just use the default
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (error) {
+    // ignore: the theme still changes for this visit
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+
+  if (themeButton) {
+    themeButton.setAttribute("aria-pressed", String(isDark));
+    themeButton.querySelector(".theme-icon").textContent = isDark ? "☀" : "☾";
+    themeButton.querySelector(".theme-label").textContent = isDark ? "Light mode" : "Dark mode";
+  }
+}
+
+// Use the saved choice, or follow the device setting on a first visit
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(getSavedTheme() || (prefersDark ? "dark" : "light"));
+
+if (themeButton) {
+  themeButton.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    applyTheme(next);
+    saveTheme(next);
+  });
+}
+
