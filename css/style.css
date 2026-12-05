@@ -483,6 +483,30 @@ a {
   color: var(--muted);
 }
 
+/* ---------- About page ---------- */
+.story {
+  padding: 3rem 0 4rem;
+}
+
+.story-row {
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+  margin-bottom: 3.5rem;
+}
+
+.story-row img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.story-row p {
+  color: var(--muted);
+}
+
 /* ---------- Forms ---------- */
 input[type="text"],
 input[type="tel"],
@@ -641,6 +665,15 @@ address {
 
   .search-field {
     width: 260px;
+  }
+
+  .story-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .story-row.reverse img {
+    order: 2;
   }
 
 }
