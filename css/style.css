@@ -522,6 +522,32 @@ a {
   font-weight: 700;
 }
 
+.values-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.values-list div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+}
+
+.values-list dt {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.values-list dd {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* ---------- Forms ---------- */
 input[type="text"],
 input[type="tel"],
@@ -689,6 +715,10 @@ address {
 
   .story-row.reverse img {
     order: 2;
+  }
+
+  .values-list {
+    grid-template-columns: repeat(3, 1fr);
   }
 
 }
