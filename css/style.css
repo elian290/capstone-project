@@ -396,6 +396,18 @@ a {
   color: #8c1c13;
 }
 
+.heat-mixed {
+  background: #eadcf5;
+  color: #4d2a6b;
+}
+
+.btn-small {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.9rem;
+  align-self: flex-start;
+  margin-top: 0.75rem;
+}
+
 /* ---------- Inner page header ---------- */
 .page-header {
   padding: 3rem 0 2rem;
