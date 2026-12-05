@@ -396,6 +396,34 @@ a {
   color: #8c1c13;
 }
 
+/* ---------- Pairing section ---------- */
+.pairing {
+  background: var(--surface-alt);
+  padding: 3.5rem 0;
+}
+
+.pairing-inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pairing-inner img {
+  border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.pairing-list {
+  padding-left: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.pairing-list li {
+  margin-bottom: 0.5rem;
+}
+
 /* ---------- Tablet and desktop ---------- */
 @media (min-width: 768px) {
   .nav-toggle {
@@ -428,6 +456,11 @@ a {
 
   .feature-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pairing-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
   }
 
 }
