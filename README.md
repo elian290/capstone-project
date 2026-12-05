@@ -10,7 +10,19 @@ Built as a capstone project with plain HTML, CSS and JavaScript.
 - `about.html`: the story behind the shop
 - `order.html`: order form with validation and a live total
 
+## Features
+
+- Shared navigation bar on every page, with a mobile menu toggle
+- One external stylesheet (`css/style.css`) using Flexbox and CSS Grid
+- Mobile-first layout that adapts to tablet and desktop
+- Dark mode that is saved between visits
+- Product filter by heat level and name
+- Order form validation with clear error messages
+
 ## Running it
 
 No build step. Open `index.html` in a browser, or visit the live site linked above.
 
+## Credits
+
+Shito photos are from [Wikimedia Commons](https://commons.wikimedia.org) (CC BY-SA and CC0) and two Accra photos are from [Unsplash](https://unsplash.com). Each photographer and licence is listed in the Photo credits section of `about.html`.
